@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  {% for article in articles %}
+  <url>
+    <loc><![CDATA[ {{ article.url }} ]]></loc>
+    <news:news>
+      <news:publication>
+        <news:name><![CDATA[ KwickPost ]]></news:name>
+        <news:language><![CDATA[ en ]]></news:language>
+      </news:publication>
+      <news:publication_date><![CDATA[ {{ article.publication_date }} ]]></news:publication_date>
+      <news:title><![CDATA[ {{ article.title }} ]]></news:title>
+      <news:keywords><![CDATA[ {{ article.keywords }} ]]></news:keywords>
+    </news:news>
+  </url>
+  {% endfor %}
+</urlset>

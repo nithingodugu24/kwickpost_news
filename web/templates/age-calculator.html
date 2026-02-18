@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Age Calculator | Calculate Your Age Accurately Online | KwickPost</title>
+    {% include 'meta.html' %}
+    <link rel="stylesheet" href="{{url_for('static', filename='main.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='index.css')}}">
+    <meta name="description"
+        content="Discover your exact age in years, months, and days with our easy-to-use age calculator. Simply enter your date of birth and calculate your age instantly. Ideal for verifying age for documents, planning events, and more!" />
+    <meta name="keywords"
+        content="KwickPost, Kwick Post, age calculator, calculate age, age verification, online age calculator, determine age, years months days, birthday calculator, date of birth, accurate age calculation, age difference calculator" />
+    <meta itemprop="name" content="Age Calculator | Calculate Your Age Accurately Online | KwickPost" />
+    <meta property="og:title" content="Age Calculator | Calculate Your Age Accurately Online | KwickPost" />
+    <meta property="og:type" content="website" />
+    <meta itemprop="image" content="https://www.kwickpost.online/static/logo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="KwickPost Logo" />
+    <meta property="og:url" content="https://www.kwickpost.online" />
+    <meta property="og:site_name" content="www.kwickpost.online" />
+    <meta property="og:description"
+        content="KwickPost.online: India, Business, Politics, Cricket, Latest and Breaking News" />
+    <link rel="canonical" href="https://www.kwickpost.online/age-calculator" />
+
+
+</head>
+
+<body>
+
+    {% include 'header.html' %}
+    <style>
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            margin: 20px;
+        }
+
+        .seo-content {
+
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .heading h1 {
+            margin: 10px 0;
+        }
+
+        .content {
+            background: white;
+            box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .dates {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 30%;
+        }
+
+
+
+        .result {
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ccc;
+            text-align: left;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+
+
+        button:hover {
+            background-color: #bb2837;
+        }
+
+        .cal-button {
+            font-weight: 600;
+            width: 100%;
+            background-color: #d13746;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+    <div class="container">
+        <h1>Age Calculator</h1>
+        <div class="content">
+            <div class="birth-row">
+                <span>Date of Birth:</span>
+                <div class="dates">
+                    <select id="dob-day">
+                        <!-- Days -->
+                        <script>
+                            for (let i = 1; i <= 31; i++) {
+                                document.write(`<option value="${i}">${i}</option>`);
+                            }
+                        </script>
+                    </select>
+                    <select id="dob-month">
+                        <!-- Months -->
+                        <script>
+                            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+                            months.forEach((month, index) => {
+                                document.write(`<option value="${index + 1}">${month}</option>`);
+                            });
+                        </script>
+                    </select>
+                    <select id="dob-year">
+                        <!-- Years -->
+                        <script>
+                            const currentYear = new Date().getFullYear();
+
+                            for (let i = currentYear; i >= 1900; i--) {
+                                document.write(`<option value="${i}">${i}</option>`);
+                            }
+                            document.getElementById("dob-year").value = "2000";
+                        </script>
+                    </select>
+                </div>
+            </div>
+
+            <div class="date-row">
+                <span>Date to Calculate Age:</span>
+                <div class="dates">
+                    <select id="calc-day">
+                        <!-- Days -->
+                        <script>
+
+                            for (let i = 1; i <= 31; i++) {
+                                document.write(`<option value="${i}">${i}</option>`);
+                            }
+                            document.getElementById("calc-day").value = new Date().getDate();
+                        </script>
+                    </select>
+                    <select id="calc-month">
+                        <!-- Months -->
+                        <script>
+                            months.forEach((month, index) => {
+                                document.write(`<option value="${index + 1}">${month}</option>`);
+                            });
+                            document.getElementById("calc-month").value = new Date().getMonth() + 1;
+                        </script>
+                    </select>
+                    <select id="calc-year">
+                        <!-- Years -->
+                        <script>
+                            for (let i = currentYear + 30; i >= 1900; i--) {
+                                document.write(`<option value="${i}">${i}</option>`);
+                            }
+                            document.getElementById("calc-year").value = new Date().getFullYear();
+
+                        </script>
+                    </select>
+                </div>
+            </div>
+
+            <button class="cal-button" onclick="calculateAge()">Calculate Age</button>
+
+            <div class="result"></div>
+        </div>
+
+
+    </div>
+
+    <section class="seo-content">
+        <h2>What is an Age Calculator?</h2>
+        <p>An age calculator is a simple yet powerful tool designed to help individuals determine their age based on
+            their
+            date of birth. It calculates the total years, months, and days from the specified birth date to a given
+            date,
+            providing a precise age breakdown. This tool is particularly useful for a variety of purposes, such as
+            verifying
+            age for legal documents, planning birthdays, and even calculating age differences between individuals.</p>
+
+        <h2>Why Use an Age Calculator?</h2>
+        <p>Using an age calculator eliminates the need for manual calculations, reducing the chances of errors. Whether
+            you're a parent planning a birthday party or a student preparing for a milestone, knowing exact ages can
+            help
+            with planning and decision-making. Additionally, age calculators are beneficial for businesses that require
+            age
+            verification as part of their services, ensuring compliance with legal requirements.</p>
+
+        <h2>How Does the Age Calculator Work?</h2>
+        <p>Our age calculator works by taking your date of birth and a date to calculate against, then it computes the
+            difference in years, months, and days. It uses JavaScript to provide real-time calculations, allowing users
+            to
+            interactively check their age. Simply input your birth date and the date you wish to compare against, and
+            let
+            the calculator do the rest. This seamless functionality ensures a user-friendly experience for all visitors.
+        </p>
+
+        <h2>Benefits of Using Our Age Calculator</h2>
+        <p>Our age calculator is designed with user convenience in mind. It features an intuitive interface that allows
+            users to easily select their birth date and the date for age calculation. Furthermore, it offers quick
+            results
+            presented in a clear format, making it accessible for users of all ages. The calculator is also responsive,
+            ensuring it works flawlessly on various devices, from desktops to smartphones.</p>
+
+        <h2>Conclusion</h2>
+        <p>In summary, an age calculator is an essential tool for anyone looking to determine their age accurately. With
+            its
+            ease of use, real-time results, and accessibility, our age calculator stands out as a reliable solution for
+            age-related queries. Try it today and experience the convenience of accurate age calculations at your
+            fingertips!</p>
+    </section>
+
+    <script>
+        function calculateAge() {
+            const dobDay = parseInt(document.getElementById("dob-day").value);
+            const dobMonth = parseInt(document.getElementById("dob-month").value);
+            const dobYear = parseInt(document.getElementById("dob-year").value);
+            const calcDay = parseInt(document.getElementById("calc-day").value);
+            const calcMonth = parseInt(document.getElementById("calc-month").value);
+            const calcYear = parseInt(document.getElementById("calc-year").value);
+
+            const dob = new Date(dobYear, dobMonth - 1, dobDay);
+            const calcDate = new Date(calcYear, calcMonth - 1, calcDay);
+            const ageDiff = calcDate - dob;
+
+
+
+            const ageDate = new Date(ageDiff);
+            const years = Math.abs(ageDate.getUTCFullYear() - 1970);
+            const months = Math.abs(ageDate.getUTCMonth());
+            const days = Math.abs(ageDate.getUTCDate() - 1);
+
+            const resultDiv = document.querySelector('.result');
+            if ((ageDate.getUTCFullYear() - 1970) < 0) {
+                resultDiv.innerHTML = `
+                       <p>Please recheck the date of birth date !</p>
+                    `;
+            } else {
+                resultDiv.innerHTML = `
+                        <table>
+                           <tr>
+                            <th colspan="3">Age = ${years} years</th>
+                            </tr>
+                            <tr>
+                                <th>Years</th>
+                                <th>Months</th>
+                                <th>Days</th>
+                            </tr>
+                            <tr>
+                                <td>${years}</td>
+                                <td>${months}</td>
+                                <td>${days}</td>
+                            </tr>
+                        </table>
+                    `;
+            }
+        }
+    </script>
+    {% include 'footer.html' %}
+</body>
+
+</html>

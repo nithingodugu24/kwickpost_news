@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .form-group textarea {
+            height: 100px;
+        }
+
+        .form-group input[type="file"] {
+            padding: 3px;
+        }
+
+        .form-group .tags {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .form-group .tags input {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .form-group .tags .tag {
+            background: #e2e2e2;
+            padding: 5px 10px;
+            border-radius: 3px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+
+        .form-group .tags .tag .remove-tag {
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Upload Article</h2>
+        <div class="form-group">
+            <label for="articleId">Article ID</label>
+            <input type="text" id="articleId" name="articleId" placeholder="Enter article ID">
+            <button type="button" id="getFromApiButton">Get from API</button>
+        </div>
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" placeholder="Enter article title">
+        </div>
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="news">News</option>
+                <option value="technology">Technology</option>
+                <option value="lifestyle">Lifestyle</option>
+                <!-- Add more categories as needed -->
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="summary">Summary</label>
+            <textarea id="summary" name="summary" placeholder="Enter article summary"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="imageUpload">Image Upload</label>
+            <input type="file" id="imageUpload" name="imageUpload">
+        </div>
+        <div class="form-group">
+            <img id="imageView" src="" height="300" />
+            <label for="imageUrl">Image URL</label>
+            <input type="text" id="imageUrl" name="imageUrl" placeholder="Enter image URL">
+        </div>
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea id="content" name="content" contenteditable="true" placeholder="Enter article content"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="tags">Tags</label>
+            <div class="tags">
+                <input type="text" id="tags" name="tags" placeholder="Enter tags separated by commas">
+            </div>
+        </div>
+        <button type="button" id="postButton">Post Article</button>
+    </div>
+
+    <script>
+        document.getElementById('getFromApiButton').addEventListener('click', function () {
+            const articleId = document.getElementById('articleId').value;
+            fetch(`http://127.0.0.1:5000/adminUser/getArticle/${articleId}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('title').value = data.title || '';
+                    document.getElementById('category').value = data.category || '';
+                    document.getElementById('summary').value = data.summary || '';
+                    document.getElementById('imageUrl').value = data.imageUrl || '';
+                    document.getElementById('imageView').src = data.imageUrl || '';
+                    document.getElementById('content').value = data.content || '';
+                    document.getElementById('tags').value = data.tags ? data.tags.join(', ') : '';
+                })
+                .catch(error => console.error('Error fetching data:', error));
+        });
+
+        document.getElementById('postButton').addEventListener('click', function () {
+            const formData = new FormData();
+            formData.append('title', document.getElementById('title').value);
+            formData.append('category', document.getElementById('category').value);
+            formData.append('summary', document.getElementById('summary').value);
+            formData.append('imageUpload', document.getElementById('imageUpload').files[0]);
+            formData.append('imageUrl', document.getElementById('imageUrl').value);
+            formData.append('content', document.getElementById('content').value);
+            formData.append('tags', document.getElementById('tags').value.split(',').map(tag => tag.trim()));
+
+            fetch('http://127.0.0.1:5000/adminUser/post', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => console.log('Success:', data))
+                .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+
+</html>

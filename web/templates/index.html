@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Kwick Post - Breaking News, Live Updates & Analysis
+    </title>
+    {% include 'meta.html' %}
+    <link rel="stylesheet" href="{{url_for('static', filename='main.css')}}" />
+    <!-- <link rel="amphtml" href="{{ request.url_root }}{{ url_for(request.endpoint) }}" /> -->
+    <link rel="stylesheet" href="{{url_for('static', filename='index.css')}}" />
+    <meta name="description"
+        content="Stay informed with KwickPost. Get the latest breaking news, updates, and in-depth analysis on politics, business, technology, sports, entertainment, and more." />
+    <meta name="keywords"
+        content="KwickPost, Kwick Post, kwickpost.online, news, English news, India news, breaking news, cricket news, world news, news, breaking news, latest updates, in-depth analysis, politics, business, technology, sports, entertainment" />
+    <meta itemprop="name" content="KwickPost" />
+    <meta itemprop="image" content="https://www.kwickpost.online/static/logo.png">
+    <link rel="canonical" href="https://www.kwickpost.online/">
+    <meta property="og:title" content="KwickPost.online" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.kwickpost.online/static/logo.png" />
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="KwickPost Logo" />
+    <meta property="og:url" content="https://www.kwickpost.online" />
+    <meta property="og:site_name" content="www.kwickpost.online" />
+    <meta property="og:description"
+        content="KwickPost.online: India, Business, Politics, Cricket, Latest and Breaking News" />
+    {% include 'structuredData.html' %}
+    <link rel="next" href="https://www.kwickpost.online">
+    <script type="application/ld+json">
+                {
+                    "@context": "https://schema.org",
+                    "@type": "WebPage",
+                    "inLanguage": "English",
+                    "name": "Kwick Post - Breaking News, Live Updates & Analysis",
+                    "description": "Stay informed with KwickPost. Get the latest breaking news, updates, and in-depth analysis on politics, business, technology, sports, entertainment, and more.",
+                    "keywords": "KwickPost, Kwick Post, Latest News, Live, India news, news, English news, breaking news, business news, Breaking and Latest news, cricket news, world news,  online news, News website, English News channel, Online News channels",
+                    "mainEntityOfPage": "https://www.kwickpost.online",
+                    "url": "https://www.kwickpost.online",
+                    "speakable": {
+                        "@type": "SpeakableSpecification",
+                        "cssSelector": [
+                            "h1"
+                        ]
+                    },
+                    "publisher": {
+                    "@type": "Organization",
+                    "url": "https://www.kwickpost.online",
+                    "name": "KwickPost",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "https://www.kwickpost.online/static/logo.png",
+                        "name": "KwickPost"
+                    }
+                }
+                }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.kwickpost.online"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Latest News",
+                    "item": "https://www.kwickpost.online/news"
+                }
+                
+            ]
+        }
+    </script>
+    <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "mainEntityOfPage": {
+                    "@type": "WebPage",
+                    "@id": "https://www.kwickpost.online"
+                },
+                "url": "https://www.kwickpost.online",
+                "numberOfItems": {{ articles|length }},
+                "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                "itemListElement": [
+                    {% for article in articles %}
+                    {
+                        "@type": "ListItem",
+                        "position": "{{ loop.index }}",
+                        "url": "{{ article.url }}",
+                        "name": "{{ article.title }}",
+                        "description": "{{ article.context }}"
+                    }{% if not loop.last %},{% endif %}
+                    {% endfor %}
+                ]
+            }
+        </script>
+</head>
+
+<body id="body">
+    {% include 'header.html' %}
+    <main>
+        <div class="priority-news">
+            <div class="priority-1">
+                <a href="{{t1Url}}" class="p1itemcont">
+                    <img class="imgloader" src="/static/images/default-image.png" data-src="{{t1Image}}"
+                        onerror="this.src='/static/images/default-image.png';" alt="News image for {{t1Title}}" />
+                </a>
+                <a class="headline" href="{{t1Url}}">
+                    {{t1Title}}
+                </a>
+            </div>
+            <div class="priority-2">
+                <div class="prio-item">
+                    <a href="{{t2Url}}" class="pitemcont">
+                        <img class="imgloader" src="/static/images/default-image.png" data-src="{{t2Image}}"
+                            onerror="this.src='/static/images/default-image.png';" alt="News image for {{t2Title}}" />
+                    </a>
+                    <a href="{{t2Url}}">{{t2Title}}</a>
+                </div>
+                <div class="prio-item">
+                    <a href="{{t3Url}}" class="pitemcont">
+                        <img class="imgloader" src="/static/images/default-image.png" data-src="{{t3Image}}"
+                            onerror="this.src='/static/images/default-image.png';" alt="News image for {{t3Title}}" />
+                    </a>
+                    <a href="{{t3Url}}">{{t3Title}}</a>
+                </div>
+            </div>
+        </div>
+        <div class="latest-news">
+            <h1>Latest News</h1>
+            {% for article in articles %}
+            <div class="latitem">
+                <div class="latitem-left">
+                    <div class="latitem-text">
+                        <a href="{{article.url}}">
+                            {{article.title}}
+                        </a>
+                    </div>
+                    <div class="latitem-options">
+                        <span>{{article.time}}</span>
+                    </div>
+                </div>
+                <div class="latitem-right">
+                    <a href="{{article.url}}" class="latitem-img-cont">
+                        <img class="imgloader latitem-img" src="/static/images/default-image.png"
+                            data-src="{{article.image}}" onerror="this.src='/static/images/default-image.png';"
+                            alt="News image for {{article.title}}">
+                        <!-- <img class="latitem-img" src="/static/images/default-image.png" data-src=""> -->
+
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+            <div id="more-articles"></div>
+        </div>
+    </main>
+
+    {% include 'footer.html' %}
+
+    <script>
+        let pageNo = 0;
+        let loading = false;
+
+        async function loadMoreArticles() {
+            if (loading) return;
+            loading = true;
+            pageNo++;
+            const response = await fetch(`/getLatestNews/${pageNo}`);
+            const newArticles = await response.text();
+            document.getElementById('more-articles').insertAdjacentHTML('beforeend', newArticles);
+            loading = false;
+            imgloadersrc();
+        }
+
+        window.addEventListener('scroll', () => {
+            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
+                loadMoreArticles();
+            }
+        });
+    </script>
+</body>
+
+</html>

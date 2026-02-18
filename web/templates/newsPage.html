@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>{{newsHeadline}} - KwickPost</title>
+    {% include 'meta.html' %}
+    <link rel="stylesheet" href="{{url_for('static', filename='newsPage.css')}}">
+    <!-- <link rel="amphtml" href="{{ pageUrl }}" /> -->
+    <link rel="stylesheet" href="{{url_for('static', filename='main.css')}}">
+    <meta name="news_keywords" content="{{keywords}}" />
+    <meta name="keywords" content="{{keywords}}" />
+    <meta name="description" content="{{newsSubject}}" />
+    <link rel="image_src" href="{{newsImage}}">
+    <link rel="canonical" href="{{ pageUrl }}" />
+    <meta itemprop="{{newsHeadline}}">
+    <meta itemprop="name" content="{{newsHeadline}} | KwickPost" />
+    <meta property="og:title" content="{{newsHeadline}} | KwickPost" />
+    <meta itemprop="image" content="{{newsImage}}">
+    <meta property="og:image" content="{{newsImage}}" />
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="{{newsHeadline}} Image" />
+    <meta property="og:url" content="{{ pageUrl }}" />
+    <meta property="og:site_name" content="kwick Post" />
+    <meta property="og:description" content="{{newsSubject}}" />
+    <meta property="og:locale" content="en_us" />
+    <meta property="og:type" content="article" />
+    <meta name="tweetmeme-title" content="{{newsHeadline}} | KwickPost" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="{{ pageUrl }}" />
+    <meta name="twitter:title" content="{{newsHeadline}} | KwickPost" />
+    <meta name="twitter:description" content="{{newsSubject}}" />
+    <meta name="twitter:image" content="{{newsImage}}" />
+    <meta name="twitter:image:alt" content="{{newsHeadline}} Image" />
+    <meta property="article:published_time" content="{{articleTime}}" />
+    <meta property="article:modified_time" content="{{articleTime}}" />
+    <meta name="Last-Modified-Time" content="{{articleTime}}">
+    <meta http-equiv="Last-Modified" content="{{articleTime}}">
+    <meta name="Last-Modified" content="{{articleTime}}">
+    <meta name="storyid" content="{{storyId}}">
+    <meta name="section" content="{{category}}">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="author" content="KwickPost">
+    {% include 'structuredData.html' %}
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "{{newsHeadline}} | KwickPost",
+            "description": "{{newsSubject}}",
+            "speakable": {
+                "@type": "SpeakableSpecification",
+                "cssSelector": [
+                    "h1"
+                ]
+            },
+            "url": "{{ pageUrl }}"
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "NewsArticle",
+            "mainEntityOfPage": "{{ pageUrl }}",
+            "inLanguage": "en",
+            "headline": "{{newsHeadline}}",
+            "description": "{{newsSubject}}",
+            "url": "{{ pageUrl }}",
+            "datePublished": "{{articleTime}}",
+            "dateModified": "{{articleTime}}",
+            "alternativeHeadline": "{{newsHeadline}}",
+            "articleBody": "{{schemaArticleBody}}",
+            "author": {
+                "@type": "Person",
+                "name": "KwickPost",
+                "url": "https://www.kwickpost.online/"
+            },
+            "publisher": {
+                "@type": "NewsMediaOrganization",
+                "name": "kwickpost",
+                "url": "https://www.kwickpost.online",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.kwickpost.online/static/images/512x512.png",
+                    "width": 512,
+                    "height": 512
+                }
+            },
+            "image": {
+                "@type": "ImageObject",
+                "url": "{{newsImage}}",
+                "height": 900,
+                "width": 1600
+            },
+            "keywords": "{{keywords}}"
+        }
+    </script>
+</head>
+
+<body>
+    {% include 'header.html' %}
+    <main>
+        <div class="category">
+            <ul>
+                <li class="catitm category-name"><a href="/">Home</a></li>
+                <li class="catitm category-name"><a href="/{{category}}">{{category}}</a></li>
+                <li class="catitm category title"><a href="#">{{titleShort}}...</a></li>
+            </ul>
+        </div>
+        <div class="content">
+            <div class="news-headline">
+                <h1>{{newsHeadline}}</h1>
+            </div>
+            <div class="post-details-time">
+                <div class="time">
+                    <i class="fas fa-calendar-alt"></i>
+                    Updated: {{newsUpdatedTime}}
+                </div>
+            </div>
+            <div class="news-context">
+                <p>{{newsSubject}}</p>
+            </div>
+            <div class="news-image">
+                <img class="newsImg imgloader" src="/static/images/default-image.png" data-src="{{newsImage}}"
+                    onerror="this.src='/static/images/default-image.png';">
+            </div>
+            <div class="news-paragraph" id="news-paragraph">
+                {{newsData | safe}}
+            </div>
+        </div>
+        <aside class="other-news-left ">
+            <h3>Latest</h3>
+            <ul class="othernews">
+                {% for article in latest3 %}
+                <li class="othnew-item">
+                    <div class="othnew-image">
+                        <a href="{{article.url}}">
+                            <img class="othnew-img imgloader" src="/static/images/default-image.png"
+                                data-src="{{article.image}}" onerror="this.src='/static/images/default-image.png';">
+                        </a>
+                    </div>
+                    <div class="othnew-text">
+                        <a href="{{article.url}}">{{article.title}}</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </aside>
+    </main>
+    {% include 'footer.html' %}
+</body>
+<script>
+    function addTargetBlankToExternalLinks() {
+        const articleContent = document.getElementById('news-paragraph');
+        const links = articleContent.querySelectorAll('a[href^="http"], a[href^="//"]');
+
+        links.forEach(link => {
+            if (!link.href.includes(window.location.host)) {
+                link.setAttribute('target', '_blank');
+            }
+        });
+    }
+
+    addTargetBlankToExternalLinks();
+</script>
+
+</html>

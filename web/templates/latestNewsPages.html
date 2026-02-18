@@ -1,0 +1,21 @@
+{% for article in articles %}
+<div class="latitem">
+    <div class="latitem-left">
+        <div class="latitem-text">
+            <a href="{{article.url}}">
+                {{article.title}}
+            </a>
+        </div>
+        <div class="latitem-options">
+            <span>{{article.time}}</span>
+        </div>
+    </div>
+    <div class="latitem-right">
+        <a href="{{article.url}}" class="latitem-img-cont">
+            <img class="imgloader latitem-img" src="/static/images/default-image.png" data-src="{{article.image}}"
+                onerror="this.src='/static/images/default-image.png';"> />
+
+        </a>
+    </div>
+</div>
+{% endfor %}

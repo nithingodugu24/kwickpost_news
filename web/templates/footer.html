@@ -1,0 +1,33 @@
+<footer>
+    <a href="https://www.instagram.com/kwickpost" target="_blank">
+        <div class="ig-suggest">
+            <div class="ig-logo"><img src="https://kwickpost.online/static/instagram.svg" height="30" /></div>
+
+            <div class="ig-text"> - Follow @kwickpost on Instagram</div>
+        </div>
+    </a>
+    <div class="copyright">Copyright © 2024 kwickpost.</div>
+</footer>
+
+<button onclick="topFunction()" id="backToTopBtn" title="Go to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script src="{{url_for('static', filename='script.js')}}"></script>
+<script>
+    function imgloadersrc() {
+        const images = document.querySelectorAll('.imgloader');
+
+        images.forEach(img => {
+            const src = img.getAttribute('data-src');
+            if (src) {
+                img.onload = () => img.classList.add('loaded');
+                img.src = src;
+            }
+        });
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+        imgloadersrc();
+    });
+
+</script>

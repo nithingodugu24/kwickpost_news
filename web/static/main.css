@@ -1,0 +1,187 @@
+body {
+    font-family: "Poppins", sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+    margin: auto;
+    width: 100%;
+    overflow-x: hidden;
+    display: flex;
+    box-sizing: border-box;
+    flex-direction: column;
+}
+
+/* Media query for larger screens (PC) */
+@media (min-width: 800px) {
+    main {
+        width: 800px;
+    }
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+header {
+    background-color: #b83945;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+.top-container {
+    display: flex;
+    flex-direction: row;
+}
+
+.search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header.stickyHeader {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+.logoNewDefault {
+    text-decoration: none;
+    color: #fff;
+    font-family: "Poppins";
+    font-weight: bold;
+    width: 109px;
+    margin: 10px;
+    margin-left: 30px;
+    margin-bottom: 0px;
+    transition: all 0.3s;
+
+}
+
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.ig-suggest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* margin: 3px; */
+    /* padding: 3px; */
+}
+
+.ig-suggest .ig-logo {
+    margin: 3px;
+    padding: 3px;
+}
+
+.copyright {
+    text-align: center;
+    width: auto;
+    margin: auto;
+}
+
+#backToTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #ffbb00;
+    color: black;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+#backToTopBtn i {
+    font-size: 20px;
+}
+
+#backToTopBtn:hover {
+    background-color: #ffd000ec;
+}
+
+.navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: auto;
+    /* Enable horizontal scrolling for navbar */
+    white-space: nowrap;
+    /* Prevent items from wrapping */
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    flex-direction: row;
+    overflow-y: hidden;
+    justify-content: flex-start;
+    justify-content: center;
+}
+
+.navbar::-webkit-scrollbar {
+    display: none;
+}
+
+.navbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.nav-menu {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    flex-wrap: nowrap;
+    display: inline-flex;
+    /* Use inline-flex to keep items in a single line */
+}
+
+.nav-item {
+    padding: 10px;
+    /* Adjust padding for better spacing */
+    padding-right: 5px;
+    padding-left: 8px;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 10px;
+    font-weight: 500;
+    /* Add padding to ensure clickable area */
+}
+
+
+@media (max-width: 600px) {
+    .navbar {
+        justify-content: start;
+    }
+
+}
+
+.imgloader {
+    object-fit: cover;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.imgloader.loaded {
+    opacity: 1;
+}

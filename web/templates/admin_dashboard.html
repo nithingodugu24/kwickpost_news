@@ -1,0 +1,307 @@
+{%extends "admin_layout.html"%}
+{% block content %}
+<!-- Page Wrapper -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
+<!-- Begin Page Content -->
+<div class="container-fluid">
+    {% for message in get_flashed_messages() %}
+    <div class="alert alert-warning">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        {{ message }}
+    </div>
+    {% endfor %}
+    <!-- Page Heading -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+        <!-- <a href="#" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
+                class="fas fa-download fa-sm text-white-50"></i> Generate Report</a> -->
+    </div>
+
+    <!-- Content Row -->
+    <div class="row">
+
+        <!-- Earnings (Monthly) Card Example -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Today's Total Posts</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{todaysPostsCount}}</div>
+                            Last Post : {{lastposttime}}
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Earnings (Monthly) Card Example -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Today's Post</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{todayviews}}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Earnings (Monthly) Card Example -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Total views (overall)</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{totalViews}}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Pending Requests</div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">18</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-comments fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+
+
+    </div>
+    <div class="row">
+
+        <!-- Begin Page Content -->
+        <div class="container-fluid">
+
+            <!-- Page Heading -->
+
+
+            <!-- DataTales Example -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Latest posts</h6>
+                </div>
+                <div class="card-body">
+                    <table id="example" class="table display" style="width:100%">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Post Id / Time</th>
+                                <th scope="col">Image</th>
+                                <th scope="col">Views</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Action</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for article in latestArticles%}
+                            <tr>
+                                <th scope="row">{{article._id}}<p>{{article.time}}</p>
+                                </th>
+                                <td><img src="/images/{{article._id}}.jpg?height=100" width="100px"></td>
+                                <td>{{article.views| default('NA')}}</td>
+                                <td>{{article.title}}</td>
+                                <td>
+                                    <a href="upload_to_instagram/{{article._id}}" target="_blank">Upload to
+                                        Instagram</a>
+                                    <a href="edit_article/{{article._id}}" target="_blank">Edit /Delete</a>
+
+                                </td>
+                            </tr>
+                            {%endfor%}
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container-fluid -->
+
+    </div>
+    <div class="row">
+
+        <!-- Begin Page Content -->
+        <div class="container-fluid">
+
+            <!-- Page Heading -->
+
+
+            <!-- DataTales Example -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Top 5 Posts today</h6>
+                </div>
+                <div class="card-body">
+                    <table id="example" class="table display" style="width:100%">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Post Id / Time</th>
+                                <th scope="col">Image</th>
+                                <th scope="col">Views</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Action</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for article in todaytopposts%}
+                            <tr>
+                                <th scope="row">{{article._id}}<p>{{article.time}}</p>
+                                </th>
+                                <td><img src="/images/{{article._id}}.jpg?height=100" width="100px"></td>
+                                <td>{{article.views| default('NA')}}</td>
+                                <td>{{article.title}}</td>
+                                <td>
+                                    <a href="edit_article/{{article._id}}" target="_blank">Edit /Delete</a>
+
+                                </td>
+                            </tr>
+                            {%endfor%}
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container-fluid -->
+
+    </div>
+
+    <div class="row">
+
+        <!-- Begin Page Content -->
+        <div class="container-fluid">
+
+            <!-- Page Heading -->
+
+
+            <!-- DataTales Example -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Top 5 posts all round</h6>
+                </div>
+                <div class="card-body">
+                    <table id="example" class="table display" style="width:100%">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Post Id / Time</th>
+                                <th scope="col">Image</th>
+                                <th scope="col">Views</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Action</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for article in topposts%}
+                            <tr>
+                                <th scope="row">{{article._id}}
+                                    <p>{{article.time}}</p>
+                                </th>
+                                <td><img src="/images/{{article._id}}.jpg?height=100" width="100px"></td>
+                                <td>{{article.views| default('NA')}}</td>
+                                <td>{{article.title}}</td>
+                                <td>
+                                    <a href="edit_article/{{article._id}}" target="_blank">Edit /Delete</a>
+
+                                </td>
+                            </tr>
+                            {%endfor%}
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container-fluid -->
+
+    </div>
+
+    <div class="row">
+
+        <!-- Begin Page Content -->
+        <div class="container-fluid">
+
+            <!-- Page Heading -->
+
+
+            <!-- DataTales Example -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">last 10 users</h6>
+                </div>
+                <div class="card-body">
+                    <table id="example" class="table display" style="width:100%">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Time</th>
+                                <th scope="col">IP</th>
+                                <th scope="col">Useragent</th>
+                                <th scope="col">Page</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in userlogs%}
+                            <tr>
+                                <th scope="row">{{log.time}}
+                                </th>
+                                <td>{{log.ip}}</td>
+                                <td>{{log.useragent}}</td>
+                                <td>
+                                    {{log.page}}
+                                </td>
+                            </tr>
+                            {%endfor%}
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+        <!-- /.container-fluid -->
+
+    </div>
+
+
+    {% endblock %}

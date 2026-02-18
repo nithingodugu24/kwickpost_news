@@ -1,0 +1,85 @@
+{%extends "admin_layout.html"%}
+{% block content%}
+<div>
+    <div class="container-fluid">
+        <div class="card p-3 shadow mb-4">
+            <h3>Search articles</h3>
+            <form action="{{url_for('admin_search')}}" method="post">
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Enter query" aria-label="Recipient's username"
+                        name="query" value="{{query}}" required>
+                    <button class="btn btn-primary">Search</button>
+                </div>
+                <div class="input-group mb-3">
+                    <nav aria-label="...">
+                        <ul class="pagination pagination-lg">
+                            <li class="page-item"><input type="submit" name="pageno" class="page-link" value="1"></li>
+                            <li class="page-item"><input type="submit" name="pageno" class="page-link" value="2"></li>
+                            <li class="page-item"><input type="submit" name="pageno" class="page-link" value="3"></li>
+                            <li class="page-item"><input type="submit" name="pageno" class="page-link" value="4"></li>
+                            <li class="page-item"><input type="submit" name="pageno" class="page-link" value="5"></li>
+                            <li class="page-item"><input type="submit" name="pageno" class="page-link" value="6"></li>
+                            <li class="page-item"><input type="submit" name="pageno" class="page-link" value="7"></li>
+                            <li class="page-item"><input type="submit" name="pageno" class="page-link" value="8"></li>
+                            <li class="page-item"><input type="submit" name="pageno" class="page-link" value="9"></li>
+                            <li class="page-item"><input type="submit" name="pageno" class="page-link" value="10"></li>
+
+
+
+                        </ul>
+                    </nav>
+                </div>
+            </form>
+
+
+
+
+            <!-- Page Heading -->
+
+
+            <!-- DataTales Example -->
+            <div class="card ">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary"> posts</h6>
+                </div>
+                <div class="card-body">
+                    <table id="example" class="table display" style="width:100%">
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Post Id / Time</th>
+                                <th scope="col">Image</th>
+                                <th scope="col">Views</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Action</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for article in articles%}
+                            <tr>
+                                <th scope="row">{{article._id}}<p>{{article.time}}</p>
+                                </th>
+                                <td><img src="/images/{{article._id}}.jpg?height=100" width="100px"></td>
+                                <td>{{article.views| default('NA')}}</td>
+                                <td>{{article.title}}</td>
+                                <td>
+                                    <a href="edit_article/{{article._id}}" target="_blank">Edit /Delete</a>
+
+                                </td>
+                            </tr>
+                            {%endfor%}
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+    </div>
+    {% endblock %}

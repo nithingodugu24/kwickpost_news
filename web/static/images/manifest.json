@@ -1,0 +1,21 @@
+{
+  "name": "Kwick Post",
+  "short_name": "KwickPost",
+  "description": "Stay informed with KwickPost. Get the latest breaking news, updates, and in-depth analysis.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/path/to/icons/192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/path/to/icons/512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+ven/
+testHtml/
+venv/
+__pycache__/
+*.py[cod]
+.env
