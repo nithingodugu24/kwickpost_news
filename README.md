@@ -1,60 +1,179 @@
-# Kwickpost - Automated News Aggregator & Generator
 
-Kwickpost is an automated news aggregation and content generation platform. It fetches late-breaking news from various sources, rewrites them using AI (OpenAI) to be unique and SEO-friendly, and publishes them to a web interface. It also features an automated Instagram posting bot that creates and uploads news cards.
+# KwickPost – AI-Powered News Aggregation & Publishing Platform
 
-## Features
+KwickPost is an end-to-end automated news aggregation and AI-driven content generation system. The platform collects breaking news from leading Indian publications, intelligently rewrites the content using AI for uniqueness and SEO optimization, and publishes it through a web dashboard and automated Instagram posting workflow.
 
-- **Automated News Fetching**: Scrapes latest news from top Indian news sources (India Today, Indian Express, Hindustan Times, LiveMint).
-- **AI Content Generation**: Uses OpenAI (GPT-3.5/4) to rewrite articles, generate SEO titles, summaries, and keywords.
-- **Instagram Automation**: Automatically generates news images with overlays and captions, and posts them to Instagram.
-- **Trending Algorithm**: AI-driven analysis to identify and rank trending stories.
+It demonstrates practical integration of web scraping, AI content processing, image generation, and social media automation in a production-style architecture.
 
-## Tech Stack
+---
 
-- **Backend**: Python, Flask
-- **Database**: MongoDB (Atlas)
-- **AI**: OpenAI API
-- **Image Processing**: Pillow (PIL)
-- **Scraping**: BeautifulSoup4, Requests
+## Key Features
 
-## Setup & Installation
+### Intelligent News Aggregation
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/yourusername/kwickpost.git
-    cd kwickpost
-    ```
+* Scrapes latest headlines from trusted Indian news sources:
 
-2.  **Install dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+  * India Today
+  * Indian Express
+  * Hindustan Times
+  * LiveMint
+* Automatically extracts article content, metadata, and images.
 
-3.  **Environment Configuration:**
-    - Copy `.env.example` to `.env`:
-        ```bash
-        cp .env.example .env
-        ```
-    - Fill in your secrets in `.env`:
-        - `MONGODB_URL`: Your MongoDB connection string.
-        - `OPENAI_API_KEY`: Your OpenAI API key.
-        - `INSTAGRAM_ID` & `ACCESS_TOKEN`: For Instagram publishing.
-        - `ADMIN_USERNAME` & `PASSWORD`: For dashboard access.
+### AI Content Rewriting & SEO Optimization
 
-4.  **Run the application:**
-    ```bash
-    python main.py
-    ```
+* Uses OpenAI GPT models to:
 
-## Project Structure
+  * Rewrite articles to ensure uniqueness
+  * Generate SEO-friendly titles
+  * Create summaries and keyword tags
+  * Optimize readability and structure
 
-- `main.py`: Entry point of the application.
-- `config.py`: Configuration management.
-- `web/`: Flask routes, templates, and static files.
-- `utils/`: Core logic for scraping (`uploadArticles.py`), AI interaction (`askAi.py`), and image generation (`instagram_upload.py`).
-- `imageGen/`: Assets for image generation (fonts, overlays).
-- `database/`: Database connection and helper classes.
+###  Trending Story Detection
+
+* Analyzes and ranks stories using a custom scoring algorithm.
+* Identifies high-engagement and trending topics automatically.
+
+### Automated Instagram Publishing
+
+* Dynamically generates branded news cards.
+* Adds overlays, titles, and captions.
+* Publishes directly to Instagram via API integration.
+
+### Web Dashboard
+
+* Admin login system.
+* Manage articles, review AI-generated content.
+* Trigger publishing workflows.
+
+---
+
+## System Architecture Overview
+
+```
+News Sources → Scraper → AI Rewriter → MongoDB → Web Dashboard
+                                           ↓
+                                  Instagram Automation Bot
+```
+
+---
+
+## 🛠 Tech Stack
+
+### Backend
+
+* Python
+* Flask
+
+### Database
+
+* MongoDB (Atlas Cloud)
+
+### AI Integration
+
+* OpenAI API (GPT-3.5 / GPT-4)
+
+### Scraping & Data Processing
+
+* BeautifulSoup4
+* Requests
+
+### Image Processing
+
+* Pillow (PIL)
+
+### Authentication
+
+* Environment-based secure configuration
+
+---
+
+## ⚙️ Setup & Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/nithingodugu24/kwickpost_news.git
+cd kwickpost_news
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
+
+Copy the example file:
+
+```bash
+cp .env.example .env
+```
+
+Update `.env` with your credentials:
+
+* `MONGODB_URL` – MongoDB connection string
+* `OPENAI_API_KEY` – OpenAI API key
+* `INSTAGRAM_ID` – Instagram Business ID
+* `ACCESS_TOKEN` – Instagram Graph API token
+* `ADMIN_USERNAME` – Admin login
+* `PASSWORD` – Admin password
+
+---
+
+### 4. Run the Application
+
+```bash
+python main.py
+```
+
+The app will start on:
+
+```
+http://localhost:5000
+```
+
+---
+
+##  Project Structure
+
+```
+kwickpost_news/
+│
+├── main.py                 # Application entry point
+├── config.py               # Environment & configuration management
+│
+├── web/                    # Flask routes, templates, static files
+│
+├── utils/
+│   ├── uploadArticles.py   # News scraping logic
+│   ├── askAi.py            # OpenAI interaction layer
+│   ├── instagram_upload.py # Image generation & Instagram automation
+│
+├── imageGen/               # Fonts, templates, overlays for news cards
+├── database/               # MongoDB connection & helpers
+└── requirements.txt
+```
+
+---
+
+
+## Highlights
+
+This project demonstrates:
+
+* Real-world AI API integration
+* Full-stack backend architecture
+* Automation workflows
+* Cloud database integration
+* Secure configuration handling
+* Social media API integration
+* Production-style project structuring
+
+---
 
 ## License
 
-[MIT License](LICENSE)
+This project is licensed under the MIT License.
+
+---

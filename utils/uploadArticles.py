@@ -7,7 +7,7 @@ from utils.askAi import askAlreadyExists, can_post_instagram, instagram_filter_a
 from database import Database
 
 from utils.imageApi import searchImages, storeImage
-from instagram_upload import create_news_image, upload_to_instagram_api
+from utils.instagram_upload import create_news_image, upload_to_instagram_api
 from datetime import datetime
 import pytz
 
